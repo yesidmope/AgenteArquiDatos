@@ -177,6 +177,28 @@ python -m agente_arquitecturas buscar-literatura "data fabric architecture gover
 - Crossref aplica límites de tasa; el comando reintenta con espera.
 - OpenAlex sin clave comparte una cuota diaria con toda la IP pública. Opcionalmente se puede configurar `OPENALEX_API_KEY` y `CROSSREF_MAILTO` en `.env`.
 
+## Despliegue en Railway
+
+El despliegue usa dos servicios en el mismo proyecto de Railway:
+
+1. **`ollama`**: servicio con la imagen Docker `ollama/ollama`, que sirve el modelo de embeddings `bge-m3` usado por el RAG. Sin dominio público.
+   - Start command: `sh -c "ollama serve & sleep 5 && ollama pull bge-m3 && wait"`
+   - Variable: `OLLAMA_HOST=[::]:11434` (para que otros servicios de Railway puedan conectarse por la red privada).
+   - Volumen montado en `/root/.ollama`, para no volver a descargar el modelo en cada reinicio.
+   - Requiere unos 2 GB de RAM.
+2. **`arquidatos`**: este repositorio. Railway lo construye con Nixpacks y arranca con `railway.toml` (`/health` como health check).
+
+Variables del servicio `arquidatos` (los secretos se configuran en Railway, nunca en el repositorio):
+
+| Variable | Valor |
+|---|---|
+| `LLM_PROVIDER` | `groq` |
+| `GROQ_API_KEY` | tu clave de Groq (secreto) |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` |
+| `OLLAMA_URL` | `http://ollama.railway.internal:11434` (ajusta `ollama` si el servicio tiene otro nombre) |
+
+El índice RAG ya viene en `datos/indice/`, construido con `ollama/bge-m3`, así que no hay que reindexar. Para verificar el despliegue, abre `https://<tu-dominio>/health` y prueba `POST /chat`.
+
 ## Estado y pendientes
 
 - Los juicios AHP y la matriz de capacidades son **preliminares del autor**. Las celdas marcadas como `preliminar_autor_requiere_fuente` (casi todo Data Fabric) necesitan respaldo bibliográfico.
