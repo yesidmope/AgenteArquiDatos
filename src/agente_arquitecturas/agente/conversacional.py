@@ -227,6 +227,16 @@ class SesionAgente:
 
         return [consultar_resultado, comparar_alternativas, simular_cambios, buscar_evidencia]
 
+    def _invocar_con_reintento(self, entrada: list) -> dict:
+        # Groq (gpt-oss-120b) ocasionalmente invoca una herramienta inexistente (tool_use_failed, HTTP 400).
+        # Un reintento suele resolverlo; si vuelve a fallar, el error se propaga a la capa API.
+        for intento in (1, 2):
+            try:
+                return self.agente.invoke({"messages": entrada}, config={"recursion_limit": self.limite_recursion})
+            except Exception as e:
+                if intento == 2 or "tool_use_failed" not in str(e):
+                    raise
+
     def preguntar(self, pregunta: str) -> RespuestaAgente:
         inicio = time.perf_counter()
         self.turno += 1
@@ -234,7 +244,7 @@ class SesionAgente:
         entrada = memoria + [HumanMessage(content=pregunta)]
         contexto = {"id_sesion": self.id_sesion, "turno": self.turno, "mensajes_memoria": len(memoria)}
         try:
-            salida = self.agente.invoke({"messages": entrada}, config={"recursion_limit": self.limite_recursion})
+            salida = self._invocar_con_reintento(entrada)
         except GraphRecursionError:
             texto = (f"No pude completar la respuesta dentro del límite de {self.limite_recursion} pasos. "
                      "Reformule la pregunta de forma más específica.")
