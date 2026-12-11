@@ -1,0 +1,28 @@
+# ============================================================
+#  Reglas de exclusión previas a TOPSIS
+#  Una alternativa excluida no entra al ranking y se informa el motivo.
+# ============================================================
+
+# Regla general: un requerimiento crítico no puede cubrirse con una capacidad muy baja.
+requisito_critico:
+  nivel_perfil: 5
+  # Beneficio: se excluye si la capacidad es <= este valor.
+  capacidad_minima_beneficio: 2
+  # Costo: se excluye si el costo o la complejidad es >= este valor.
+  capacidad_maxima_costo: 5
+
+# Reglas específicas sobre variables de la ficha.
+# op: eq, ne, lt, le, gt, ge, in. La regla se activa si se cumple cualquiera de las condiciones.
+reglas:
+  - id: R1_mesh_pocos_dominios
+    alternativa: DM
+    si_cualquiera:
+      - {variable: num_dominios, op: lt, valor: 3}
+    motivo: Data Mesh presupone varios dominios con propiedad de sus datos; con menos de 3 dominios no compensa su complejidad.
+    fuentes: Dehghani (2022); Bode et al. (2024)
+  - id: R2_mesh_madurez_baja
+    alternativa: DM
+    si_cualquiera:
+      - {variable: madurez_equipo, op: eq, valor: baja}
+    motivo: Data Mesh exige madurez organizacional y técnica que el equipo no reporta.
+    fuentes: Bode et al. (2024); Goedegebuure et al. (2025)

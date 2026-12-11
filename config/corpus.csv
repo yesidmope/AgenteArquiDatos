@@ -1,0 +1,44 @@
+archivo,cita,anio,titulo,tipo_fuente,estado_cita,incluir
+1694.pdf,Alluri (2024),2024,Data mesh architecture for decentralized fraud detection in large enterprises,articulo,en_documento,si
+22_IJRAI_Oct+2025.pdf,Mohammadi (2025),2025,Designing generative AI powered hybrid cloud framework for autonomous enterprise data engineering and intelligent decision support,articulo,no_citado,si
+2302.01713v4.pdf,Bode et al. (2024),2024,Towards avoiding the data mess: Industry insights from data mesh implementations,preimpresion,en_documento,si
+2304.01062v3.pdf,Goedegebuure et al. (2025),2025,Data mesh: A systematic gray literature review,articulo,en_documento,si
+2402.04681v1.pdf,van Eijk et al. (2024),2024,Architectural design decisions for self-serve data platforms in data meshes,preimpresion,no_citado,si
+2605.27131v1.pdf,Angélil & Migon (2026),2026,Beyond the data mesh illusion: Designing modern AI-augmented lakehouses to bridge the gap between theory and practice,preimpresion,no_citado,si
+2606.08811v1.pdf,Hoseini et al. (2026),2026,Data architectures and their technical requirements (DATER),preimpresion,en_documento,si
+2657.pdf,Parimi (2025),2025,Data mesh vs. data fabric: The future of data management,articulo,no_citado,si
+30336.pdf,Gourishetti & Kalva (2024),2024,Centralized data warehouse vs. data mesh: A comparative analysis of modern data management paradigms,articulo,no_citado,si
+36_IJCTECE_Oct+2025.pdf,Muthusamy (2025),2025,Enhancing federated cloud with explainable generative artificial intelligence for enterprise data modernization and governance,articulo,no_citado,si
+40_IJCTECE_Nov+2025.pdf,Saravanan (2025),2025,Cloud-native generative AI frameworks for enterprise workflow automation and secure data governance,articulo,no_citado,si
+"7_Large+Language+Models+for+Intelligent+Data+Stewardship+in+Enterprises+Architectures,+Provenance,+and+Evidence-Mapped+Governance.pdf",Yamsani (2024),2024,Large language models for intelligent data stewardship in enterprises: Architectures provenance and evidence-mapped governance,articulo,en_documento,si
+A Model of implementation Data Architecture for Enterprise Architecture.pdf,Kim & Lee (2011),2011,A model of implementation data architecture for enterprise architecture,articulo,no_citado,si
+AIJCST-V4I3P101.pdf,Fermer (2022),2022,Scalable data governance models for AI-powered computing architectures,articulo,no_citado,si
+algorithms-18-00791.pdf,Karras et al. (2025),2025,LLM-driven big data management across digital governance marketing and accounting: A Spark-orchestrated framework,articulo,no_citado,si
+an-ai-driven-data-mesh-architecture-enhancing-decision-4vauus3moqwf.pdf,Mishra et al. (2024),2024,An AI-driven data mesh architecture enhancing decision-making in infrastructure construction and public procurement,preimpresion,no_citado_verificar_anio,si
+an-enterprise-information-system-data-architecture-guide-4dibvhpi55.pdf,Lewis et al. (2001),2001,An enterprise information system data architecture guide,informe_tecnico,no_citado,si
+applsci-15-10356.pdf,Lagos-Obando et al. (2025),2025,A secure-by-design approach to big data analytics using Databricks and format-preserving encryption,articulo,no_citado,si
+archive-1756537772.pdf,Oladimeji et al. (2023),2023,Governance models for scalable self-service analytics: Balancing flexibility and data integrity in large enterprises,articulo,no_citado,si
+Artificial intelligence and clean production.pdf,Sanabria Ospino et al. (2023),2023,Artificial intelligence and clean production on the way to sustainability: A systematic literature review,actas,no_citado,si
+BDCC-09-00150-v2.pdf,Corradini et al. (2025),2025,A framework for rapidly prototyping data mining pipelines,articulo,no_citado,si
+big-data-acquisition-for-underground-infrastructure-condition-assessment.pdf,Wang et al. (2024),2024,Big data acquisition for underground infrastructure condition assessment,articulo,no_citado,si
+Data_Mesh_Architecture_From_Theory_to_Practice.pdf,Kumara et al. (2024),2024,Data mesh architecture: From theory to practice,actas,en_documento,si
+Data_Mesh_vs_Data_Lake_Governance_Paper.pdf,Fischer et al. (s. f.),,Data mesh vs. data lake: Comparative governance models for enterprise-scale AI systems,articulo,no_citado_verificar_anio,si
+DataMesh-A-Decentralized-Approach-to-Big-Data-and-AI-ML-Management.pdf,Muvva (2024),2024,DataMesh: A decentralized approach to big data and AI/ML management,articulo,no_citado,si
+eaco-rag-edge-assisted-and-collaborative-rag-with-adaptive-36a55r66fuga.pdf,Li et al. (2024),2024,EACO-RAG: Edge-assisted and collaborative RAG with adaptive knowledge update,preimpresion,no_citado_verificar_anio,si
+EMPOWERING AI AND ADVANCED.pdf,Panda & Mukherjee (2025),2025,Empowering AI and advanced analytics through domain-centric decentralized data architectures,actas,no_citado,si
+federated-learning-and-rag-integration-a-scalable-approach-3nr1zsr9bvpe.pdf,Jung et al. (2025),2025,Federated learning and RAG integration: A scalable approach for medical large language models,preimpresion,en_documento,si
+futureinternet-16-00115-v2.pdf,Dolhopolov et al. (2024),2024,Implementing federated governance in data mesh architecture,articulo,no_citado,si
+Innovation_Increase_How_Techn.pdf,Hupka (2018),2018,Innovation increase: How technology can create open decentralized and trackable data sharing,tesis,no_citado,si
+Modernizing Enterprise Data Warehouses.pdf,Betha (2022),2022,Modernizing enterprise data warehouses: Migration strategies from legacy systems to cloud-native solutions,articulo,no_citado,si
+out (1).pdf,Ishmail (2024),2024,Data governance in the public sector: A data governance model for the strategic use of data at the sub-national level,tesis,no_citado,si
+out.pdf,Ziebert (2025),2025,Business intelligence architectures and implementation strategies,tesis,no_citado,si
+preprints202309.2113.v1.pdf,Wong (2023),2023,Navigating the data architecture landscape: A comparative analysis of data warehouse data lake data lakehouse and data mesh,preimpresion,en_documento,si
+RAND_RRA2680-1.pdf,Ryseff et al. (2024),2024,The root causes of failure for artificial intelligence projects and how they can succeed,informe_tecnico,en_documento,si
+Reference_Architectu_821500_ndx.pdf,Talwar & Das (2025),2025,Reference architecture brief: Data management architecture (Gartner),informe_tecnico,no_citado,si
+s40537-024-01028-y.pdf,Ogrizović et al. (2024),2024,Quality assurance strategies for machine learning applications in big data analytics: An overview,articulo,no_citado,si
+ssrn-6905498.pdf,Moncivais (2026),2026,Databricks Unity Catalog: A unified governance framework for enterprise data and AI platforms,preimpresion,no_citado,si
+ssrn-7275498.pdf,Vijayan & Kamthe (2025),2025,A layered framework for AI-ready enterprise data,preimpresion,en_documento,si
+The-Data-Warehouse-Toolkit-2ed_Kimball.pdf,Kimball & Ross (2002),2002,The data warehouse toolkit: The complete guide to dimensional modeling (2nd ed.),libro,discrepancia_edicion_documento_cita_2013_3ed,si
+Using Dublin Core to Build a Common Data Architecture.pdf,(autor por verificar) (2002),2002,Using Dublin Core to build a common data architecture,actas,no_citado_verificar_autor,si
+W_H_Inmon-Building_the_Data_Warehouse-EN.pdf,Inmon (2002),2002,Building the data warehouse (3rd ed.),libro,discrepancia_edicion_documento_cita_1992_1ed,si
+WJAETS-2025-1058.pdf,Chinnappaiyan (2025),2025,Data mesh architecture: A technical review of modern self-service data platforms,articulo,no_citado,si

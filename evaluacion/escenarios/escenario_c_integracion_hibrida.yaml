@@ -1,0 +1,22 @@
+id: C_integracion_hibrida
+nombre: Integración distribuida en entorno híbrido
+descripcion: Modelos de riesgo que combinan sistemas legados on-premise, aplicaciones SaaS y dos nubes, con requisitos regulatorios de linaje.
+sector: Financiero
+origen: sintetico
+tipo_carga_ia: ml_clasico
+volumen_datos: alto
+variedad_datos: mixtos
+latencia_requerida: intradia
+crecimiento_esperado: medio
+disponibilidad_requerida: alta
+sensibilidad_datos: regulada
+linaje_explicabilidad: obligatorio
+num_fuentes: muchas
+entorno_despliegue: hibrido_multinube
+num_dominios: 4
+autonomia_dominios: mixta
+necesidad_autoservicio: media
+restriccion_presupuesto: media
+madurez_equipo: media
+plataforma_actual: mixta
+tolerancia_migracion: baja

@@ -1,0 +1,22 @@
+id: D_eventos_baja_latencia
+nombre: Detección de fraude con eventos de baja latencia
+descripcion: Puntuación en línea de transacciones con modelos de ML, features actualizadas en segundos y trazabilidad del modelo.
+sector: Financiero
+origen: sintetico
+tipo_carga_ia: ml_clasico
+volumen_datos: alto
+variedad_datos: semiestructurados
+latencia_requerida: tiempo_real
+crecimiento_esperado: alto
+disponibilidad_requerida: critica
+sensibilidad_datos: regulada
+linaje_explicabilidad: obligatorio
+num_fuentes: varias
+entorno_despliegue: nube
+num_dominios: 2
+autonomia_dominios: centralizada
+necesidad_autoservicio: baja
+restriccion_presupuesto: media
+madurez_equipo: alta
+plataforma_actual: data_warehouse
+tolerancia_migracion: media

@@ -1,0 +1,93 @@
+# ============================================================
+#  Modelo de caracterización (OE2)
+#  Traduce las variables de la ficha en niveles de importancia (1-5) por criterio.
+#  El nivel de cada criterio es el máximo de los aportes de sus variables:
+#  la exigencia más alta determina el requerimiento.
+#  En criterios de costo, el nivel indica cuánto pesa minimizar ese costo.
+# ============================================================
+variables:
+  tipo_carga_ia:
+    opciones:
+      analitica_bi:      {C4: 2}
+      ml_clasico:        {C4: 4}
+      deep_learning:     {C4: 5, C1: 4}
+      ia_generativa_rag: {C4: 5, C1: 4}
+  volumen_datos:
+    opciones:
+      bajo:     {C1: 1}
+      medio:    {C1: 3}
+      alto:     {C1: 4, C3: 4}
+      muy_alto: {C1: 5, C3: 5}
+  variedad_datos:
+    opciones:
+      estructurados:     {C1: 2}
+      semiestructurados: {C1: 3}
+      no_estructurados:  {C1: 5}
+      mixtos:            {C1: 5}
+  latencia_requerida:
+    opciones:
+      batch_diario:      {C2: 1}
+      intradia:          {C2: 3}
+      casi_tiempo_real:  {C2: 4}
+      tiempo_real:       {C2: 5}
+  crecimiento_esperado:
+    opciones:
+      bajo:  {C3: 2}
+      medio: {C3: 3}
+      alto:  {C3: 5}
+  disponibilidad_requerida:
+    opciones:
+      estandar: {C3: 2}
+      alta:     {C3: 4}
+      critica:  {C3: 5}
+  sensibilidad_datos:
+    opciones:
+      publica:      {C5: 1}
+      interna:      {C5: 2}
+      confidencial: {C5: 4}
+      regulada:     {C5: 5}
+  linaje_explicabilidad:
+    opciones:
+      "no":        {C5: 1}
+      deseable:    {C5: 3}
+      obligatorio: {C5: 5}
+  num_fuentes:
+    opciones:
+      pocas:  {C6: 2}
+      varias: {C6: 3}
+      muchas: {C6: 5}
+  entorno_despliegue:
+    opciones:
+      on_premise:        {C6: 2}
+      nube:              {C6: 2}
+      hibrido_multinube: {C6: 5}
+  num_dominios:
+    rangos:
+      - {hasta: 1, niveles: {C7: 1}}
+      - {hasta: 3, niveles: {C7: 3}}
+      - {hasta: null, niveles: {C7: 5}}
+  autonomia_dominios:
+    opciones:
+      centralizada:    {C7: 1}
+      mixta:           {C7: 3}
+      descentralizada: {C7: 5}
+  necesidad_autoservicio:
+    opciones:
+      baja:  {C7: 2}
+      media: {C7: 3}
+      alta:  {C7: 4}
+  restriccion_presupuesto:
+    opciones:
+      baja:  {C8: 2}
+      media: {C8: 3}
+      alta:  {C8: 5}
+  madurez_equipo:
+    opciones:
+      baja:  {C9: 5}
+      media: {C9: 3}
+      alta:  {C9: 1}
+  tolerancia_migracion:
+    opciones:
+      baja:  {C10: 5}
+      media: {C10: 3}
+      alta:  {C10: 1}

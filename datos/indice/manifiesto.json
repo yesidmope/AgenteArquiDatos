@@ -1,0 +1,13 @@
+{
+  "fecha": "2026-12-02T00:59:36.853668+00:00",
+  "embeddings": "ollama/bge-m3",
+  "documentos": 43,
+  "fragmentos": 5177,
+  "fragmentacion": {
+    "tamano": 1200,
+    "solapamiento": 200,
+    "minimo": 200,
+    "max_citas_por_1000": 6
+  },
+  "corpus": "G:\\Mi unidad\\MADSI\\Proyecto de Grado\\Artículos"
+}

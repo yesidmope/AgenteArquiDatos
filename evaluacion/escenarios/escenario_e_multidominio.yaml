@@ -1,0 +1,22 @@
+id: E_multidominio
+nombre: Organización multidominio con autonomía
+descripcion: Ocho unidades de negocio publican y consumen productos de datos para modelos de propensión y personalización, con equipos de datos propios.
+sector: Retail
+origen: sintetico
+tipo_carga_ia: ml_clasico
+volumen_datos: alto
+variedad_datos: mixtos
+latencia_requerida: intradia
+crecimiento_esperado: alto
+disponibilidad_requerida: alta
+sensibilidad_datos: confidencial
+linaje_explicabilidad: obligatorio
+num_fuentes: muchas
+entorno_despliegue: nube
+num_dominios: 8
+autonomia_dominios: descentralizada
+necesidad_autoservicio: alta
+restriccion_presupuesto: baja
+madurez_equipo: alta
+plataforma_actual: data_lake
+tolerancia_migracion: alta

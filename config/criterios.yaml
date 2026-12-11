@@ -1,0 +1,86 @@
+# ============================================================
+#  Jerarquía de decisión AHP: grupos, criterios y alternativas
+#  Versión preliminar del autor; debe validarse con expertos (OE1, OE3).
+# ============================================================
+version: "0.1-preliminar"
+
+grupos:
+  tecnico:
+    nombre: Técnico
+    criterios: [C1, C2, C3, C4]
+  funcional:
+    nombre: Funcional
+    criterios: [C5, C6, C7]
+  economico:
+    nombre: Económico
+    criterios: [C8, C9, C10]
+
+# tipo: beneficio (más es mejor) | costo (menos es mejor)
+criterios:
+  C1:
+    nombre: Volumen y variedad de datos
+    tipo: beneficio
+    descripcion: Capacidad para almacenar y procesar grandes volúmenes de datos estructurados, semiestructurados y no estructurados.
+  C2:
+    nombre: Latencia y procesamiento de eventos
+    tipo: beneficio
+    descripcion: Soporte para ingesta y consulta en tiempo real o casi real (streaming).
+  C3:
+    nombre: Escalabilidad y disponibilidad
+    tipo: beneficio
+    descripcion: Capacidad de crecer en almacenamiento y cómputo de forma elástica manteniendo la disponibilidad.
+  C4:
+    nombre: Soporte a cargas de IA/ML
+    tipo: beneficio
+    descripcion: Acceso directo a datos para entrenamiento, gestión de features, MLOps y datos no estructurados para IA generativa.
+  C5:
+    nombre: Gobierno, seguridad y linaje
+    tipo: beneficio
+    descripcion: Control de acceso, calidad, metadatos, linaje y cumplimiento regulatorio.
+  C6:
+    nombre: Integración e interoperabilidad
+    tipo: beneficio
+    descripcion: Integración de fuentes heterogéneas, sistemas legados y entornos híbridos o multinube.
+  C7:
+    nombre: Autonomía por dominio y autoservicio
+    tipo: beneficio
+    descripcion: Capacidad de que los dominios de negocio produzcan y consuman datos de forma autónoma.
+  C8:
+    nombre: Costo total estimado
+    tipo: costo
+    descripcion: Infraestructura, licenciamiento, operación y mantenimiento.
+  C9:
+    nombre: Complejidad operativa y madurez requerida
+    tipo: costo
+    descripcion: Exigencia técnica y organizacional para operar la arquitectura.
+  C10:
+    nombre: Esfuerzo de migración desde la plataforma actual
+    tipo: costo
+    descripcion: Esfuerzo y riesgo de transición desde la arquitectura existente (se ajusta según la ficha).
+
+alternativas:
+  DW: Data Warehouse
+  LH: Data Lakehouse
+  DM: Data Mesh
+  DF: Data Fabric
+  HY: Híbrida (Data Warehouse existente + Lakehouse para IA con gobierno unificado)
+
+parametros:
+  # Peso del perfil del caso frente al juicio experto al combinar matrices AHP
+  # (0 = solo expertos, 1 = solo perfil del caso).
+  alfa_caso: 0.5
+  # Base de la escala exponencial que convierte diferencias de nivel en comparaciones
+  # por pares: a_ij = base^(nivel_i - nivel_j). Con 9^(1/4) una diferencia de 4 niveles equivale a 9 (Saaty).
+  base_escala_caso: 1.7320508075688772
+  umbral_cr: 0.10
+  # Ajuste requerimiento-capacidad en criterios de beneficio:
+  #   saturado -> se usa min(capacidad, nivel requerido): la capacidad excedente no suma
+  #               (evita premiar soluciones sobredimensionadas; el exceso se paga en criterios de costo).
+  #   ninguno  -> se usa la capacidad tal cual.
+  ajuste_requerimiento: saturado
+  nivel_por_defecto: 3
+  sensibilidad:
+    deltas: [-0.20, -0.10, 0.10, 0.20]
+    montecarlo_iteraciones: 1000
+    montecarlo_concentracion: 200
+    semilla: 42

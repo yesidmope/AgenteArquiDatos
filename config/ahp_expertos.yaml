@@ -1,0 +1,32 @@
+# ============================================================
+#  Juicios AHP de expertos (escala de Saaty 1-9)
+#  Cada comparación [A, B, v] significa: "A es v veces más importante que B".
+#  Con varios expertos, las matrices se agregan por media geométrica
+#  ponderada elemento a elemento (agregación de juicios individuales, AIJ).
+#
+#  IMPORTANTE: el experto "autor_preliminar" es un marcador de posición.
+#  Debe reemplazarse o complementarse con los juicios del panel (Apéndice E).
+# ============================================================
+expertos:
+  - id: autor_preliminar
+    peso: 1.0
+    juicios:
+      grupos:
+        - [tecnico, funcional, 1]
+        - [tecnico, economico, 2]
+        - [funcional, economico, 2]
+      tecnico:
+        - [C1, C2, 1]
+        - [C1, C3, 1]
+        - [C1, C4, 0.5]
+        - [C2, C3, 1]
+        - [C2, C4, 0.5]
+        - [C3, C4, 0.5]
+      funcional:
+        - [C5, C6, 2]
+        - [C5, C7, 3]
+        - [C6, C7, 2]
+      economico:
+        - [C8, C9, 1]
+        - [C8, C10, 2]
+        - [C9, C10, 2]

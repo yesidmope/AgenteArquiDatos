@@ -1,0 +1,22 @@
+id: B_ia_gran_volumen
+nombre: Grandes volúmenes y cargas de IA generativa
+descripcion: Asistente RAG sobre documentos, imágenes y registros históricos, con entrenamiento y ajuste de modelos sobre cientos de terabytes.
+sector: Salud
+origen: sintetico
+tipo_carga_ia: ia_generativa_rag
+volumen_datos: muy_alto
+variedad_datos: mixtos
+latencia_requerida: intradia
+crecimiento_esperado: alto
+disponibilidad_requerida: alta
+sensibilidad_datos: interna
+linaje_explicabilidad: deseable
+num_fuentes: varias
+entorno_despliegue: nube
+num_dominios: 3
+autonomia_dominios: mixta
+necesidad_autoservicio: alta
+restriccion_presupuesto: media
+madurez_equipo: alta
+plataforma_actual: data_lake
+tolerancia_migracion: alta

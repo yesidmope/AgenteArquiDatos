@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.egg-info/
+evaluacion/resultados/*
+!evaluacion/resultados/.gitkeep
+datos/*
+!datos/indice/
+datos/indice/cache_embeddings.npz

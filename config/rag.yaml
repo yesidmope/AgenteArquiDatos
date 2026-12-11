@@ -1,0 +1,65 @@
+# ============================================================
+#  Configuración del componente RAG (base de conocimiento)
+#  Rutas relativas a la raíz del proyecto.
+# ============================================================
+directorio_corpus: ../../Artículos
+directorio_indice: datos/indice
+
+embeddings:
+  proveedor: ollama       # Ollama local; en producción se sobreescribe con OLLAMA_URL
+  modelo: bge-m3
+  url: http://localhost:11434
+  lote: 16
+
+fragmentacion:
+  tamano: 1200            # caracteres por fragmento
+  solapamiento: 200
+  minimo: 200
+  # Fragmentos con muchas citas (listas de referencias) se marcan y se omiten por defecto.
+  max_citas_por_1000: 6
+
+busqueda:
+  k: 8
+  candidatos: 50          # candidatos por recuperador antes de la fusión
+  rrf_k: 60               # constante de Reciprocal Rank Fusion
+
+# Etiquetas por palabras clave (sin distinguir mayúsculas). Un fragmento recibe la etiqueta
+# si contiene alguna de las expresiones. Se usan como filtros de búsqueda.
+etiquetas:
+  arquitecturas:
+    DW: ["data warehouse", "enterprise data warehouse", "dimensional model", "star schema", "data mart"]
+    LH: ["lakehouse", "delta lake", "iceberg", "apache hudi"]
+    DM: ["data mesh", "data product", "domain ownership", "federated computational governance", "self-serve data platform"]
+    DF: ["data fabric", "data virtualization", "active metadata"]
+    DL: ["data lake"]
+  criterios:
+    C1: ["data volume", "variety", "unstructured", "semi-structured", "big data", "petabyte"]
+    C2: ["real-time", "real time", "streaming", "latency", "event-driven"]
+    C3: ["scalab", "elastic", "availability", "storage and compute"]
+    C4: ["machine learning", "mlops", "feature store", "model training", "generative ai", "large language model"]
+    C5: ["governance", "lineage", "compliance", "privacy", "access control", "data quality"]
+    C6: ["integration", "interoperab", "heterogeneous", "multi-cloud", "hybrid cloud", "virtualiz"]
+    C7: ["domain-oriented", "domain ownership", "self-service", "self-serve", "autonomy", "decentraliz"]
+    C8: ["cost", "licens", "total cost of ownership", "expens"]
+    C9: ["complexity", "maturity", "skill", "organizational change", "operational overhead"]
+    C10: ["migration", "legacy", "moderniz", "transition"]
+
+# Consultas en inglés para buscar evidencia de cada celda de la matriz de capacidades.
+consultas_matriz:
+  alternativas:
+    DW: data warehouse
+    LH: data lakehouse
+    DM: data mesh
+    DF: data fabric
+    HY: hybrid architecture combining a data warehouse and a data lakehouse
+  criterios:
+    C1: handling large volume and variety of structured, semi-structured and unstructured data
+    C2: real-time streaming ingestion and low-latency processing
+    C3: scalability, elasticity and availability
+    C4: support for machine learning and AI workloads, model training and MLOps
+    C5: data governance, security, lineage and regulatory compliance
+    C6: integration of heterogeneous sources, legacy systems and hybrid or multi-cloud environments
+    C7: domain autonomy, data ownership and self-service
+    C8: total cost, infrastructure and licensing costs
+    C9: operational complexity and organizational maturity required
+    C10: migration effort from legacy platforms

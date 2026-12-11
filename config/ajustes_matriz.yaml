@@ -1,0 +1,13 @@
+# ============================================================
+#  Ajustes de la matriz de capacidades según la ficha del caso
+#  Formato: variable -> valor -> criterio -> alternativa -> nuevo valor
+#  Si una columna queda constante, el criterio deja de discriminar en TOPSIS.
+# ============================================================
+plataforma_actual:
+  ninguna:
+    C10: {DW: 1, LH: 1, DM: 1, DF: 1, HY: 1}
+  data_warehouse: {}
+  data_lake:
+    C10: {DW: 3, LH: 1, DM: 4, DF: 3, HY: 2}
+  mixta:
+    C10: {DW: 2, LH: 2, DM: 4, DF: 3, HY: 1}

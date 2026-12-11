@@ -1,0 +1,22 @@
+id: A_reporting
+nombre: Analítica estructurada y reporting regulatorio
+descripcion: Tablero mensual y modelos de pronóstico simples sobre datos transaccionales estructurados ya consolidados en un Data Warehouse.
+sector: Seguros
+origen: sintetico
+tipo_carga_ia: analitica_bi
+volumen_datos: medio
+variedad_datos: estructurados
+latencia_requerida: batch_diario
+crecimiento_esperado: bajo
+disponibilidad_requerida: estandar
+sensibilidad_datos: confidencial
+linaje_explicabilidad: deseable
+num_fuentes: pocas
+entorno_despliegue: on_premise
+num_dominios: 2
+autonomia_dominios: centralizada
+necesidad_autoservicio: media
+restriccion_presupuesto: alta
+madurez_equipo: media
+plataforma_actual: data_warehouse
+tolerancia_migracion: baja

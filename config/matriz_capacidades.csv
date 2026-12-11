@@ -1,0 +1,51 @@
+alternativa,criterio,valor,justificacion,fuentes_candidatas,estado
+DW,C1,2,Optimizado para datos estructurados y modelados; limitado con datos no estructurados.,Inmon (1992); Kimball & Ross (2013); Priebe et al. (2022),preliminar_autor
+LH,C1,5,Almacenamiento abierto de bajo costo para todo tipo de datos con capa transaccional.,Priebe et al. (2022); Wong (2023); Hoseini et al. (2026),preliminar_autor
+DM,C1,4,Hereda la capacidad de las plataformas de cada dominio; escala por distribución.,Dehghani (2022); Priebe et al. (2022),preliminar_autor
+DF,C1,4,Integra datos heterogéneos mediante virtualización y metadatos activos sin centralizarlos.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C1,4,El componente Lakehouse cubre datos variados; el DW conserva lo estructurado.,Priebe et al. (2022); Wong (2023),preliminar_autor
+DW,C2,2,Orientado a cargas batch; el tiempo real requiere componentes adicionales.,Inmon (1992); Wong (2023),preliminar_autor
+LH,C2,4,Soporta ingesta en streaming y tablas transaccionales sobre el lago.,Wong (2023); Hoseini et al. (2026),preliminar_autor
+DM,C2,3,Depende de la implementación de cada producto de datos.,Dehghani (2022); Kumara et al. (2024),preliminar_autor
+DF,C2,3,Acceso virtualizado casi en línea; el rendimiento depende de las fuentes.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C2,4,El Lakehouse atiende las cargas de baja latencia.,Wong (2023),preliminar_autor
+DW,C3,3,Escala verticalmente o con MPP con costo creciente.,Kimball & Ross (2013); Priebe et al. (2022),preliminar_autor
+LH,C3,5,Separación de almacenamiento y cómputo con escalado elástico en la nube.,Wong (2023); Hoseini et al. (2026),preliminar_autor
+DM,C3,4,Escala organizacional y técnica por dominios.,Dehghani (2022); Goedegebuure et al. (2025),preliminar_autor
+DF,C3,4,Escala mediante federación; depende de la capacidad de las fuentes.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C3,4,Escalado elástico en el componente Lakehouse.,Wong (2023),preliminar_autor
+DW,C4,2,Acceso limitado para entrenamiento y datos no estructurados.,Priebe et al. (2022); Wong (2023),preliminar_autor
+LH,C4,5,Acceso directo de herramientas de ML a formatos abiertos; soporte de features y MLOps.,Priebe et al. (2022); Wong (2023); Vijayan & Kamthe (2025),preliminar_autor
+DM,C4,4,Productos de datos reutilizables para IA bajo responsabilidad de cada dominio.,Dehghani (2022); Alluri (2024),preliminar_autor
+DF,C4,3,Facilita el descubrimiento y el acceso; el entrenamiento a escala requiere otra plataforma.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C4,4,El Lakehouse habilita cargas de IA y el DW conserva el reporting.,Wong (2023); Vijayan & Kamthe (2025),preliminar_autor
+DW,C5,5,Gobierno centralizado maduro y modelo controlado.,Inmon (1992); Kimball & Ross (2013),preliminar_autor
+LH,C5,4,Catálogo unificado y control de acceso; menor madurez que el DW.,Wong (2023); Hoseini et al. (2026),preliminar_autor
+DM,C5,3,Gobierno federado computacional; exigente de implementar.,Dehghani (2022); Bode et al. (2024); Goedegebuure et al. (2025),preliminar_autor
+DF,C5,5,Metadatos activos y políticas transversales sobre las fuentes.,Hoseini et al. (2026); Yamsani (2024),preliminar_autor_requiere_fuente
+HY,C5,4,Gobierno unificado entre componentes con mayor esfuerzo de coordinación.,Priebe et al. (2022),preliminar_autor
+DW,C6,3,Integración mediante ETL hacia un modelo central.,Inmon (1992); Kimball & Ross (2013),preliminar_autor
+LH,C6,3,Integración mediante ingesta al lago.,Wong (2023),preliminar_autor
+DM,C6,3,Interoperabilidad mediante contratos y estándares entre dominios.,Dehghani (2022); Kumara et al. (2024),preliminar_autor
+DF,C6,5,Diseñada para integrar fuentes heterogéneas en entornos híbridos y multinube.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C6,4,Combina ETL hacia el DW e ingesta al lago.,Priebe et al. (2022),preliminar_autor
+DW,C7,1,Modelo centralizado con dependencia del equipo central.,Dehghani (2022); Priebe et al. (2022),preliminar_autor
+LH,C7,3,Plataforma central con capacidades de autoservicio.,Wong (2023),preliminar_autor
+DM,C7,5,Propiedad de los datos por dominio y plataforma de autoservicio.,Dehghani (2022); Goedegebuure et al. (2025),preliminar_autor
+DF,C7,3,Autoservicio mediante catálogo y acceso virtualizado.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C7,3,Autoservicio principalmente en el componente Lakehouse.,Wong (2023),preliminar_autor
+DW,C8,3,Licenciamiento y escalado MPP costosos a gran volumen.,Priebe et al. (2022); Wong (2023),preliminar_autor
+LH,C8,3,Almacenamiento económico; el costo de cómputo depende del uso.,Wong (2023),preliminar_autor
+DM,C8,4,Duplicación de plataforma y equipos por dominio.,Bode et al. (2024); Goedegebuure et al. (2025),preliminar_autor
+DF,C8,4,Herramientas de virtualización y catálogo con licenciamiento elevado.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C8,4,Se mantienen dos plataformas en paralelo.,Priebe et al. (2022),preliminar_autor
+DW,C9,2,Tecnología madura y perfiles disponibles.,Kimball & Ross (2013),preliminar_autor
+LH,C9,3,Requiere ingeniería de datos y gestión de formatos abiertos.,Wong (2023),preliminar_autor
+DM,C9,5,Exige madurez organizacional y cambio de modelo operativo.,Dehghani (2022); Bode et al. (2024); Goedegebuure et al. (2025),preliminar_autor
+DF,C9,4,Requiere metadatos activos y gestión de múltiples fuentes.,Hoseini et al. (2026),preliminar_autor_requiere_fuente
+HY,C9,4,Operación y coordinación de dos paradigmas.,Priebe et al. (2022),preliminar_autor
+DW,C10,1,Valor base suponiendo un DW existente; se ajusta según la plataforma actual.,Supuesto del modelo,preliminar_autor
+LH,C10,3,Valor base suponiendo un DW existente; se ajusta según la plataforma actual.,Supuesto del modelo,preliminar_autor
+DM,C10,5,Valor base suponiendo un DW existente; se ajusta según la plataforma actual.,Supuesto del modelo; Bode et al. (2024),preliminar_autor
+DF,C10,3,Valor base suponiendo un DW existente; se ajusta según la plataforma actual.,Supuesto del modelo,preliminar_autor
+HY,C10,2,Valor base suponiendo un DW existente; se ajusta según la plataforma actual.,Supuesto del modelo,preliminar_autor
