@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MADSI | Prototipo Visual de Agente de Recomendación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #1b2430;
+      --muted: #5a6678;
+      --accent: #10233f;
+      --accent-2: #c9a227;
+      --accent-3: #1d4ed8;
+      --line: #d5dce5;
+      --ok: #1a7f4b;
+      --warn: #8a5b00;
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(27, 36, 48, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 16px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand .wordmark {
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: .3px;
+      line-height: 1.1;
+    }
+
+    .brand .tagline {
+      font-size: .74rem;
+      color: #c9d6e4;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      font-weight: 600;
+    }
+
+    .hero {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #10233f 0%, #1b3a5c 100%);
+      border-bottom: 3px solid var(--accent-2);
+      color: #f8f9fb;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      padding: 22px;
+      animation: rise .8s ease-out both;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      letter-spacing: .3px;
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+      line-height: 1.18;
+      max-width: 920px;
+    }
+
+    .hero p {
+      margin: 12px 0 0;
+      color: #dce8f4;
+      max-width: 950px;
+      line-height: 1.52;
+      font-size: 0.98rem;
+    }
+
+    .badges {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .2px;
+      background: rgba(255,255,255,.08);
+      color: #f1f7fc;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: rise .9s ease-out both;
+    }
+
+    .panel .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-bottom: 1px dashed var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 1rem;
+      letter-spacing: .2px;
+    }
+
+    .panel .meta {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .panel .body {
+      padding: 14px 16px 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: #39475b;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #b9c4d2;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(27, 58, 92, .15);
+    }
+
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      cursor: pointer;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #f6fffd;
+    }
+
+    .btn.secondary {
+      background: #24354a;
+      color: #ecf3fb;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid #aab6c6;
+      color: #10233f;
+    }
+
+    .chip-btn { cursor: pointer; font: inherit; }
+    .chip-btn:hover { background: #dfe7f2; }
+    .sugerencias { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .explain.verificar { border-left: 3px solid #c9822b; }
+    .anexo { display: none; margin-top: 12px; }
+    .anexo.abierto { display: block; }
+
+    @media print {
+      .hero, .foot, .actions, .panel:not(.recomendacion) { display: none !important; }
+      .panel { box-shadow: none; border: none; }
+      body { background: #fff; }
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: .76rem;
+      border: 1px solid #bfc8d7;
+      color: #2a3a50;
+      background: #eff3f9;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi {
+      border: 1px solid #d5dce5;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 10px;
+    }
+
+    .kpi .label {
+      font-size: .72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      font-weight: 700;
+    }
+
+    .kpi .value {
+      margin-top: 4px;
+      font-family: "Manrope", sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    .kpi .hint {
+      margin-top: 4px;
+      font-size: .73rem;
+      color: #4f5b6e;
+    }
+
+    .weights {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .w-item {
+      display: grid;
+      grid-template-columns: 145px 1fr 56px;
+      align-items: center;
+      gap: 8px;
+      font-size: .86rem;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #dce4ef;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar > span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-3));
+      border-radius: 999px;
+    }
+
+    .ranking {
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .rank {
+      border: 1px solid #d5dce5;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 42px 1fr 92px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank .pos {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: #e8f6f1;
+      color: #0f765f;
+      border: 1px solid #bce7d8;
+    }
+
+    .rank .name {
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    .rank .sub {
+      margin-top: 2px;
+      color: #536177;
+      font-size: .79rem;
+    }
+
+    .rank .score {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #213149;
+      text-align: right;
+    }
+
+    .rank-body { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .rank-body .thumb { flex: 0 0 112px; }
+
+    .rank-body .thumb svg,
+    .rank-body .thumb img,
+    .arq-ref svg,
+    .arq-ref img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #f4f7fb;
+      border: 1px solid #d5dce5;
+      border-radius: 10px;
+    }
+
+    .arq-ref { margin-bottom: 10px; max-width: 360px; }
+
+    .thumb img, .arq-ref img { cursor: zoom-in; }
+
+    .visor-arq {
+      border: none; border-radius: 12px; padding: 0; background: #fff;
+      width: min(94vw, 1100px); max-height: 92vh; overflow: auto;
+    }
+    .visor-arq::backdrop { background: rgba(16, 35, 63, .75); }
+    .visor-arq .visor-img img { display: block; width: 100%; height: auto; }
+    .visor-cerrar {
+      position: sticky; top: 6px; float: right; margin: 6px; z-index: 1;
+      width: 36px; height: 36px; border: none; border-radius: 50%;
+      background: #10233f; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer;
+    }
+
+    .arq-ref .cap { margin-top: 4px; font-size: .78rem; color: #536177; }
+
+    .evidence {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ev {
+      border-left: 4px solid var(--accent-3);
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f4f8ff;
+      border: 1px solid #cfdae9;
+    }
+
+    .ev p {
+      margin: 0;
+      font-size: .83rem;
+      line-height: 1.42;
+      color: #2b3c55;
+    }
+
+    .ev .src {
+      margin-top: 6px;
+      font-size: .74rem;
+      color: #445c7d;
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .t-item {
+      font-size: .79rem;
+      color: #34445d;
+      background: #f4f7fb;
+      border: 1px solid #d5dce5;
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .76rem;
+      font-weight: 700;
+      color: #1e6040;
+      background: #e8f7ee;
+      border: 1px solid #bde4c8;
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.4s infinite;
+    }
+
+    .explain {
+      margin-top: 8px;
+      border: 1px solid #d5dce5;
+      border-radius: 12px;
+      padding: 10px;
+      background: #f8fafc;
+      font-size: .86rem;
+      line-height: 1.48;
+      color: #2e3c52;
+    }
+
+    .metrics {
+      margin-top: 10px;
+      border: 1px solid #d5dce5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .metrics table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+    }
+
+    .metrics th,
+    .metrics td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #e6ebf1;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .metrics th {
+      background: #eef2f7;
+      color: #35465d;
+      font-weight: 700;
+    }
+
+    .metrics td:last-child {
+      font-weight: 700;
+      color: #234766;
+    }
+
+    .foot {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+      color: #4f5f76;
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .45; }
+    }
+
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .w-item { grid-template-columns: 120px 1fr 52px; }
+    }
+
+    @media (max-width: 640px) {
+      .rank-body .thumb { flex-basis: 88px; }
+      .hero { padding: 16px; }
+      .panel .head,
+      .panel .body { padding-left: 12px; padding-right: 12px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: 1fr; }
+      .rank { grid-template-columns: 34px 1fr 72px; }
+      .w-item { grid-template-columns: 100px 1fr 46px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+          <path d="M8 44 24 9M40 44 24 9M14.5 30h19" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+          <rect x="19.5" y="1.5" width="9" height="9" rx="1.5" fill="#c9a227" />
+        </svg>
+        <div>
+          <div class="wordmark">ArquiDatos</div>
+          <div class="tagline">Agente de recomendación · MADSI</div>
+        </div>
+      </div>
+      <h1>Prototipo visual del agente inteligente para recomendar arquitecturas modernas de datos</h1>
+      <p>
+        Vista conectada a resultados del motor para trabajo de grado MADSI: caracterización del caso de uso,
+        evaluación multicriterio AHP-TOPSIS, recuperación de evidencia con RAG y
+        explicación trazable para soporte de decisión.
+      </p>
+      <div class="badges">
+        <span class="badge">AHP + TOPSIS determinista</span>
+        <span class="badge">RAG con trazabilidad</span>
+        <span class="badge">Explicación auditable</span>
+        <span class="badge">Validación con expertos</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="head">
+        <h2>1) Caracterización del Caso</h2>
+        <span class="meta">Entrada estructurada</span>
+      </div>
+      <div class="body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Sector</label>
+            <select id="sectorInput"></select>
+          </div>
+          <div class="field">
+            <label>Latencia objetivo</label>
+            <select id="latenciaInput"></select>
+          </div>
+          <div class="field">
+            <label>Volumen mensual</label>
+            <select id="volumenInput"></select>
+          </div>
+          <div class="field">
+            <label>Número de dominios de datos</label>
+            <input id="dominiosInput" type="number" min="1" step="1" value="5" />
+          </div>
+          <div class="field">
+            <label>Variedad de datos</label>
+            <select id="variedadInput"></select>
+          </div>
+          <div class="field">
+            <label>Autonomía de dominios</label>
+            <select id="autonomiaInput"></select>
+          </div>
+          <div class="field">
+            <label>Madurez del equipo</label>
+            <select id="madurezInput"></select>
+          </div>
+          <div class="field">
+            <label>Restricción de presupuesto</label>
+            <select id="presupuestoInput"></select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: 10px;">
+          <div class="field">
+            <label>Tipo de carga de IA</label>
+            <select id="tipoCargaInput"></select>
+          </div>
+          <div class="field">
+            <label>Crecimiento esperado</label>
+            <select id="crecimientoInput"></select>
+          </div>
+          <div class="field">
+            <label>Disponibilidad requerida</label>
+            <select id="disponibilidadInput"></select>
+          </div>
+          <div class="field">
+            <label>Sensibilidad de datos</label>
+            <select id="sensibilidadInput"></select>
+          </div>
+          <div class="field">
+            <label>Linaje y explicabilidad</label>
+            <select id="linajeInput"></select>
+          </div>
+          <div class="field">
+            <label>Número de fuentes</label>
+            <select id="fuentesInput"></select>
+          </div>
+          <div class="field">
+            <label>Entorno de despliegue</label>
+            <select id="despliegueInput"></select>
+          </div>
+          <div class="field">
+            <label>Necesidad de autoservicio</label>
+            <select id="autoservicioInput"></select>
+          </div>
+          <div class="field">
+            <label>Plataforma analítica actual</label>
+            <select id="plataformaInput"></select>
+          </div>
+          <div class="field">
+            <label>Tolerancia a la migración</label>
+            <select id="toleranciaInput"></select>
+          </div>
+        </div>
+        <div class="field" style="margin-top: 10px;">
+          <label>Descripción del caso de uso IA</label>
+          <textarea id="descripcionInput">Detección de fraude transaccional con inferencia de modelos en línea, explicabilidad, linaje, versionamiento de features y cumplimiento regulatorio.</textarea>
+        </div>
+        <div class="chips" id="chipsContainer">
+          <span class="chip">Regla: residencia de datos obligatoria</span>
+          <span class="chip">Regla: trazabilidad de modelo requerida</span>
+          <span class="chip">Regla: datos sensibles (alto control)</span>
+        </div>
+        <div class="actions">
+          <select id="scenarioSelect" style="min-width: 250px; border: 1px solid #aab6c6; border-radius: 10px; padding: 9px 10px; font: inherit; background: #ffffff;"></select>
+          <button class="btn secondary" id="applyScenarioBtn" type="button">Cargar escenario</button>
+          <button class="btn secondary" id="generarPerfilBtn" type="button">Generar perfil</button>
+          <span class="meta" id="estadoFuente"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="head">
+        <h2>2) Evaluación Multicriterio</h2>
+        <span class="meta">Motor AHP-TOPSIS</span>
+      </div>
+      <div class="body">
+        <div class="kpi-row">
+          <article class="kpi">
+            <div class="label">Consistencia AHP</div>
+            <div class="value" id="kpiCr">CR = 0.07</div>
+            <div class="hint" id="kpiCrHint">Cumple umbral CR &lt; 0.10</div>
+          </article>
+          <article class="kpi">
+            <div class="label">Alternativas</div>
+            <div class="value" id="kpiAlternativas">5</div>
+            <div class="hint" id="kpiAlternativasHint">DW, Lakehouse, Mesh, Fabric, Híbrida</div>
+          </article>
+          <article class="kpi">
+            <div class="label">Top 1</div>
+            <div class="value" id="kpiTop">Lakehouse</div>
+            <div class="hint">cercanía relativa máxima</div>
+          </article>
+          <article class="kpi">
+            <div class="label">Robustez</div>
+            <div class="value" id="kpiRobustez">Alta</div>
+            <div class="hint" id="kpiRobustezHint">estable en ±10% de pesos</div>
+          </article>
+        </div>
+
+        <h3 style="margin: 6px 0 4px; font-size: .88rem; color: #384a61;">Pesos por criterio</h3>
+        <div class="weights" id="weightsList">
+          <div class="w-item"><span>Técnico</span><div class="bar"><span style="width:36%"></span></div><strong>0.36</strong></div>
+          <div class="w-item"><span>Gobierno</span><div class="bar"><span style="width:22%"></span></div><strong>0.22</strong></div>
+          <div class="w-item"><span>Escalabilidad</span><div class="bar"><span style="width:18%"></span></div><strong>0.18</strong></div>
+          <div class="w-item"><span>Económico</span><div class="bar"><span style="width:15%"></span></div><strong>0.15</strong></div>
+          <div class="w-item"><span>Operativo</span><div class="bar"><span style="width:9%"></span></div><strong>0.09</strong></div>
+        </div>
+
+        <h3 style="margin: 10px 0 4px; font-size: .88rem; color: #384a61;">Ranking TOPSIS</h3>
+        <div class="ranking" id="rankingList">
+          <article class="rank">
+            <div class="pos">1</div>
+            <div>
+              <div class="name">Data Lakehouse</div>
+              <div class="sub">equilibrio entre analítica, ML y gobierno</div>
+            </div>
+            <div class="score">0.84</div>
+          </article>
+          <article class="rank">
+            <div class="pos">2</div>
+            <div>
+              <div class="name">Arquitectura Híbrida</div>
+              <div class="sub">mayor resiliencia, coste operativo mayor</div>
+            </div>
+            <div class="score">0.79</div>
+          </article>
+          <article class="rank">
+            <div class="pos">3</div>
+            <div>
+              <div class="name">Data Fabric</div>
+              <div class="sub">alta interoperabilidad, mayor complejidad</div>
+            </div>
+            <div class="score">0.74</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="head">
+        <h2>3) Evidencia Recuperada (RAG)</h2>
+        <span class="meta">Fuentes citables</span>
+      </div>
+      <div class="body">
+        <span class="status"><span class="dot"></span> evidencia de referencia (vista ilustrativa)</span>
+        <div class="evidence" id="evidenceList">
+          <article class="ev">
+            <p>La adopción de Data Mesh depende de capacidades organizacionales y gobierno federado, no solo de tecnología.</p>
+            <div class="src">Fuente: Goedegebuure et al. (2025), ACM CSUR</div>
+          </article>
+          <article class="ev">
+            <p>La combinación de criterios técnicos y organizacionales mejora la selección de arquitecturas analíticas modernas.</p>
+            <div class="src">Fuente: Priebe et al. (2022), EMISAJ</div>
+          </article>
+          <article class="ev">
+            <p>AHP-TOPSIS permite decisiones transparentes cuando se explicitan pesos, umbrales y análisis de sensibilidad.</p>
+            <div class="src">Fuente: Saaty (1980), Hwang y Yoon (1981)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="head">
+        <h2>4) Métricas de Validación (Capítulo 5)</h2>
+        <span class="meta">Pendiente de validación</span>
+      </div>
+      <div class="body">
+        <div class="metrics">
+          <table>
+            <thead>
+              <tr>
+                <th>Métrica</th>
+                <th>Definición</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pertinencia experta</td>
+                <td>Promedio Likert de adecuación por escenario</td>
+                <td id="metricPertinencia">Pendiente (Capítulo 5)</td>
+              </tr>
+              <tr>
+                <td>Acuerdo con patrón experto</td>
+                <td>Coincidencia de recomendación principal</td>
+                <td id="metricAcuerdo">Pendiente (Capítulo 5)</td>
+              </tr>
+              <tr>
+                <td>Fidelidad de evidencia</td>
+                <td>Afirmaciones respaldadas por fuentes recuperadas</td>
+                <td id="metricFidelidad">Pendiente (Capítulo 5)</td>
+              </tr>
+              <tr>
+                <td>Latencia media</td>
+                <td>Tiempo de extremo a extremo por consulta</td>
+                <td id="metricLatencia">Pendiente (Capítulo 5)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel recomendacion">
+      <div class="head">
+        <h2>5) Recomendación Explicable</h2>
+        <span class="meta">Salida del agente</span>
+      </div>
+      <div class="body">
+        <div class="arq-ref" id="arqRef"></div>
+        <div class="explain" id="explainText">
+          Recomendación principal: <strong>Data Lakehouse</strong>. La alternativa muestra mayor cercanía a la solución ideal
+          por su balance entre procesamiento analítico, soporte para cargas de IA y mecanismos de gobierno compatibles con
+          el nivel de regulación del escenario. Se sugiere como segunda opción una arquitectura híbrida en caso de restricciones
+          de migración incremental. Riesgos identificados: incremento de complejidad operativa y dependencia de disciplina de
+          metadatos. Condiciones de adopción: catálogo activo, controles de calidad automatizados y política de linaje.
+        </div>
+        <div class="timeline" id="timelineList">
+          <div class="t-item">[log] 10:14:32 - Ficha de caso validada (28 variables, 0 faltantes críticos)</div>
+          <div class="t-item">[log] 10:14:34 - AHP ejecutado (CR=0.07) y pesos consolidados</div>
+          <div class="t-item">[log] 10:14:35 - TOPSIS ejecutado (5 alternativas, ranking estable)</div>
+          <div class="t-item">[log] 10:14:37 - RAG recuperó 12 fragmentos, 3 usados en respuesta final</div>
+          <div class="t-item">[log] 10:14:39 - Reporte exportado con trazabilidad y supuestos</div>
+        </div>
+        <div class="actions" style="margin-top: 12px;">
+          <button class="btn secondary" id="simulateBtn" type="button">Ver otro escenario</button>
+          <button class="btn ghost" id="exportarPdfBtn" type="button">Exportar reporte PDF</button>
+          <button class="btn ghost" id="anexoBtn" type="button" aria-expanded="false">Ver anexo metodológico</button>
+        </div>
+        <div class="anexo explain" id="anexoMetodologico">
+          <strong>Anexo metodológico</strong>
+          <p>AHP (Proceso Analítico Jerárquico) obtiene los pesos de los criterios comparando cada par de criterios por importancia. Si las comparaciones son inconsistentes (índice de consistencia CR mayor a 0,10), el resultado se revisa antes de usarlo.</p>
+          <p>TOPSIS ordena las alternativas por su cercanía relativa a la solución ideal: la que más se acerca al mejor valor en cada criterio y más se aleja del peor. Con los mismos datos y los mismos pesos, el ranking siempre es el mismo.</p>
+          <p>El agente de lenguaje (LLM) no calcula el ranking. Solo redacta la explicación a partir de los resultados del motor y de los documentos recuperados (RAG). Cuando una respuesta usa conocimiento general fuera de esos documentos, se marca como "verificar".</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="head">
+        <h2>6) Consulta al Agente</h2>
+        <span class="meta">ArquiDatos con RAG (requiere API activa)</span>
+      </div>
+      <div class="body">
+        <div class="sugerencias" id="chatSugerencias"></div>
+        <div id="chatLog" role="log" aria-live="polite" style="max-height: 320px; overflow-y: auto; margin-bottom: 10px;"></div>
+        <div class="field">
+          <label for="chatInput">Pregunta sobre la recomendación</label>
+          <textarea id="chatInput" placeholder="Ej.: ¿Por qué queda primero Data Warehouse?"></textarea>
+        </div>
+        <div class="actions" style="margin-top: 10px;">
+          <button class="btn secondary" id="chatEnviarBtn" type="button">Preguntar al agente</button>
+          <button class="btn ghost" id="chatNuevaBtn" type="button">Nueva conversación</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">
+      Prototipo visual para el trabajo de grado. Los casos, pesos, ranking y sensibilidad provienen de la ejecución del motor AHP-TOPSIS (escenarios A–E); la validación con expertos se presenta en el Capítulo 5.
+    </p>
+  </main>
+
+
+  <script src="datos_motor.js"></script>
+  <script>
+    (function () {
+      // Por defecto, el API local; para probar el despliegue: mockup_solucion_madsi.html?api=https://agentearquidatos-production.up.railway.app
+      const API = new URLSearchParams(location.search).get("api") || "http://localhost:8000";
+      const escenariosOffline = (window.DATOS_MOTOR && window.DATOS_MOTOR.escenarios) || [];
+      let escenarios = escenariosOffline;
+      let apiDisponible = false;
+      let indiceActual = 0;
+      let fichaActual = null;
+      let idSesion = null;
+      // Ilustraciones esquemáticas propias (no son capturas de terceros).
+      function flecha(x1, x2, y) {
+        return '<path d="M' + x1 + ' ' + y + 'H' + (x2 - 5) + '" stroke="#5a6678" stroke-width="1.4" fill="none"/><path d="M' + (x2 - 6) + ' ' + (y - 3) + 'L' + x2 + ' ' + y + 'L' + (x2 - 6) + ' ' + (y + 3) + 'Z" fill="#5a6678"/>';
+      }
+      function caja(x, y, w, h, texto, relleno, trazo, color) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="' + (relleno || "#e8eef6") + '" stroke="' + (trazo || "#aab6c6") + '"/>' +
+          (texto ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 3) + '" text-anchor="middle" fill="' + (color || "#10233f") + '">' + texto + '</text>' : "");
+      }
+      function ilustracion(etiqueta, cuerpo) {
+        return '<svg viewBox="0 0 160 96" role="img" aria-label="' + etiqueta + '"><g font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="600">' + cuerpo + '</g></svg>';
+      }
+      const ARQ_IMG = {
+        "Data Warehouse": ilustracion("Data Warehouse: fuentes, ETL, almacén central y BI",
+          caja(2, 30, 42, 36, "Fuentes") + flecha(46, 50, 48) + caja(50, 38, 22, 20, "ETL", "#ffffff") + flecha(74, 80, 48) +
+          caja(80, 12, 50, 72, "Warehouse", "#10233f", "#10233f", "#ffffff") + flecha(130, 136, 48) + caja(136, 38, 20, 20, "BI", "#c9a227", "#c9a227")),
+        "Data Lakehouse": ilustracion("Data Lakehouse: ingesta a capas bronce, plata y oro, consumo por BI",
+          caja(2, 30, 42, 36, "Fuentes") + flecha(46, 60, 48) +
+          caja(62, 10, 62, 76, "", "#ffffff", "#10233f") +
+          caja(68, 18, 50, 16, "Bronce") + caja(68, 38, 50, 16, "Plata", "#cfdcee") + caja(68, 58, 50, 16, "Oro", "#c9a227", "#c9a227") +
+          flecha(128, 138, 48) + caja(138, 36, 18, 24, "BI", "#1d4ed8", "#1d4ed8", "#ffffff")),
+        "Data Mesh": ilustracion("Data Mesh: dominios con productos de datos y gobierno federado",
+          caja(4, 8, 22, 80, "", "#10233f", "#10233f") +
+          '<text transform="translate(15 48) rotate(-90)" text-anchor="middle" fill="#ffffff">Gobierno</text>' +
+          '<path d="M26 19H36M26 48H36M26 77H36" stroke="#5a6678" stroke-width="1.4" fill="none"/>' +
+          caja(36, 8, 118, 22, "Dominio A · datos") + caja(36, 37, 118, 22, "Dominio B · datos") + caja(36, 66, 118, 22, "Dominio C · datos")),
+        "Data Fabric": ilustracion("Data Fabric: fuentes conectadas por una capa de virtualización y gobierno, con consumo",
+          caja(4, 8, 36, 18, "Fuente") + caja(44, 8, 36, 18, "Fuente") + caja(84, 8, 36, 18, "Fuente") + caja(124, 8, 32, 18, "Fuente") +
+          '<path d="M22 26V40M62 26V40M102 26V40M140 26V40M27 58V70M80 58V70M133 58V70" stroke="#5a6678" stroke-width="1.2" fill="none"/>' +
+          caja(4, 40, 152, 18, "Fabric · virtualización", "#10233f", "#10233f", "#ffffff") +
+          caja(4, 70, 46, 18, "BI") + caja(57, 70, 46, 18, "ML") + caja(110, 70, 46, 18, "Apps")),
+        "Arquitectura Híbrida": ilustracion("Arquitectura híbrida: lakehouse y warehouse conviven sobre fuentes locales y nube",
+          caja(4, 12, 68, 30, "Lakehouse") + caja(88, 12, 68, 30, "Warehouse") +
+          '<path d="M70 27H90M70 27l4-3M70 27l4 3M90 27l-4-3M90 27l-4 3" stroke="#c9a227" stroke-width="1.6" fill="none"/>' +
+          '<path d="M38 64V42M122 64V42" stroke="#5a6678" stroke-width="1.2" fill="none"/>' +
+          caja(4, 64, 152, 20, "Fuentes locales y nube", "#ffffff"))
+      };
+      // Imágenes de referencia en la carpeta imagenes/; si falta alguna, se usa el esquema SVG.
+      const ARQ_FOTO = {
+        "Data Warehouse": "Arq DataWarehouse.jpeg",
+        "Data Lakehouse": "Arq Datalakehouse.jpeg",
+        "Data Mesh": "Arq DataMesh.jpeg",
+        "Data Fabric": "Arq Datafabric.jpeg",
+        "Arquitectura Híbrida": "Arq Hibrida.jpeg"
+      };
+      function imagenArq(nombre) {
+        if (ARQ_FOTO[nombre]) {
+          return '<img src="imagenes/' + encodeURIComponent(ARQ_FOTO[nombre]) + '" alt="Referencia de arquitectura ' + esc(nombre) + '" loading="lazy">';
+        }
+        return ARQ_IMG[nombre] || "";
+      }
+
+      // Ampliación de referencias: un solo diálogo reutilizable
+      const visorArq = document.createElement("dialog");
+      visorArq.className = "visor-arq";
+      visorArq.innerHTML = '<button type="button" class="visor-cerrar" aria-label="Cerrar imagen">×</button><div class="visor-img"></div>';
+      document.body.appendChild(visorArq);
+      visorArq.querySelector(".visor-cerrar").addEventListener("click", () => visorArq.close());
+      visorArq.addEventListener("click", (ev) => { if (ev.target === visorArq) visorArq.close(); });
+      visorArq.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.preventDefault(); visorArq.close(); } });
+      document.addEventListener("click", (ev) => {
+        const img = ev.target.closest && ev.target.closest(".thumb img, .arq-ref img");
+        if (!img) return;
+        visorArq.querySelector(".visor-img").innerHTML = "";
+        const copia = img.cloneNode();
+        copia.removeAttribute("loading");
+        copia.alt = img.alt;
+        visorArq.querySelector(".visor-img").appendChild(copia);
+        visorArq.showModal();
+      });
+
+      const LATENCIAS = ["Batch diario", "Intradia", "Casi tiempo real", "Tiempo real"];
+      const VOLUMENES = ["Bajo", "Medio", "Alto", "Muy alto"];
+      const VARIEDADES = ["Estructurados", "Semiestructurados", "No estructurados", "Mixtos"];
+      const AUTONOMIAS = ["Centralizada", "Mixta", "Descentralizada"];
+      const NIVELES_EQUIPO = ["Baja", "Media", "Alta"];
+      const NIVELES = ["Bajo", "Medio", "Alto"];
+      const OPCIONES = {
+        tipoCargaInput: ["Analítica BI", "ML clásico", "Deep learning", "IA generativa RAG"],
+        crecimientoInput: NIVELES,
+        disponibilidadInput: ["Estándar", "Alta", "Crítica"],
+        sensibilidadInput: ["Pública", "Interna", "Confidencial", "Regulada"],
+        linajeInput: ["No", "Deseable", "Obligatorio"],
+        fuentesInput: ["Pocas", "Varias", "Muchas"],
+        despliegueInput: ["On premise", "Nube", "Híbrido multinube"],
+        autoservicioInput: NIVELES_EQUIPO,
+        plataformaInput: ["Ninguna", "Data warehouse", "Data lake", "Mixta"],
+        toleranciaInput: NIVELES_EQUIPO
+      };
+      const codigo = function (texto) {
+        return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, "_");
+      };
+      const $ = function (id) { return document.getElementById(id); };
+      const esc = function (texto) {
+        return String(texto).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      };
+      const pct = function (valor) { return (valor * 100).toFixed(1) + " %"; };
+      const nivelRobustez = function (estabilidad) {
+        return estabilidad >= 0.8 ? "Alta" : estabilidad >= 0.5 ? "Media" : "Baja";
+      };
+      const etiqueta = function (e) { return e.id.split("_")[0] + " - " + e.nombre; };
+
+      function setText(id, texto) { const el = $(id); if (el) el.textContent = texto; }
+      function setHtml(id, html) { const el = $(id); if (el) el.innerHTML = html; }
+
+      function setField(el, valor) {
+        if (!el) return;
+        if (el.tagName === "SELECT" && ![...el.options].some(function (o) { return o.value === valor; })) {
+          const opt = document.createElement("option");
+          opt.value = valor;
+          opt.textContent = valor;
+          el.appendChild(opt);
+        }
+        el.value = valor;
+      }
+
+      function renderCaso(e) {
+        const c = e.caso;
+        setField($("sectorInput"), c.sector);
+        seleccionarPorTexto($("latenciaInput"), c.latencia);
+        seleccionarPorTexto($("volumenInput"), c.volumen);
+        $("dominiosInput").value = c.num_dominios != null ? c.num_dominios : "";
+        setField($("descripcionInput"), c.descripcion);
+        $("variedadInput").value = c.variedad;
+        $("autonomiaInput").value = c.autonomia;
+        $("madurezInput").value = c.madurez;
+        $("presupuestoInput").value = c.presupuesto;
+        const valoresExtra = {
+          tipoCargaInput: c.tipo_carga, crecimientoInput: c.crecimiento, disponibilidadInput: c.disponibilidad,
+          sensibilidadInput: c.sensibilidad, linajeInput: c.linaje, fuentesInput: c.fuentes,
+          despliegueInput: c.despliegue, autoservicioInput: c.autoservicio, plataformaInput: c.plataforma,
+          toleranciaInput: c.tolerancia
+        };
+        Object.keys(valoresExtra).forEach(function (id) { $(id).value = valoresExtra[id]; });
+        setHtml("chipsContainer", c.chips.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join(""));
+      }
+
+      function renderKpis(e) {
+        const s = e.sensibilidad;
+        setText("kpiCr", "CR máx = " + e.ahp.cr_max.toFixed(3));
+        setText("kpiCrHint", e.ahp.cr_max < 0.1 ? "Cumple umbral CR < 0.10 en todas las matrices" : "Revisar consistencia de juicios");
+        setText("kpiTop", e.ranking[0].nombre);
+        setText("kpiAlternativas", String(e.ranking.length + e.excluidas.length));
+        setText("kpiAlternativasHint", e.excluidas.length
+          ? "Excluida(s) por reglas: " + e.excluidas.map(function (x) { return x.nombre; }).join(", ")
+          : "Ninguna excluida por reglas");
+        setText("kpiRobustez", nivelRobustez(s.estabilidad));
+        setText("kpiRobustezHint", "Top 1 estable en " + pct(s.estabilidad) + " de simulaciones Monte Carlo");
+      }
+
+      function renderPesos(criterios) {
+        const max = Math.max.apply(null, criterios.map(function (c) { return c.peso; }));
+        setHtml("weightsList", criterios.map(function (c) {
+          return '<div class="w-item"><span>' + esc(c.codigo + " " + c.nombre + " (nivel " + c.nivel + ")") + '</span><div class="bar"><span style="width:' + ((c.peso / max) * 100).toFixed(1) + '%"></span></div><strong>' + c.peso.toFixed(3) + '</strong></div>';
+        }).join(""));
+      }
+
+      function renderRanking(e) {
+        const filas = e.ranking.map(function (r, i) {
+          return '<article class="rank"><div class="pos">' + (i + 1) + '</div><div class="rank-body"><div class="thumb">' + imagenArq(r.nombre) + '</div><div><div class="name">' + esc(r.nombre) + '</div><div class="sub">Cercanía relativa al ideal</div></div></div><div class="score">' + r.cercania.toFixed(3) + '</div></article>';
+        });
+        e.excluidas.forEach(function (x) {
+          filas.push('<article class="rank"><div class="pos">—</div><div><div class="name">' + esc(x.nombre) + '</div><div class="sub">' + esc(x.motivos[0] || "Excluida por reglas") + '</div></div><div class="score">excluida</div></article>');
+        });
+        setHtml("rankingList", filas.join(""));
+      }
+
+      function renderExplicacion(e) {
+        const r = e.ranking;
+        setHtml("arqRef", imagenArq(r[0].nombre) + '<div class="cap">Referencia de la arquitectura recomendada: ' + esc(r[0].nombre) + ' (esquema ilustrativo)</div>');
+        const partes = ["Recomendación principal: <strong>" + esc(r[0].nombre) + "</strong> (cercanía " + r[0].cercania.toFixed(3) + ")."];
+        if (r[1]) partes.push("Segunda opción: <strong>" + esc(r[1].nombre) + "</strong> (cercanía " + r[1].cercania.toFixed(3) + ").");
+        if (e.excluidas.length) partes.push("Excluidas por reglas del motor: " + e.excluidas.map(function (x) { return esc(x.nombre); }).join(", ") + ".");
+        e.advertencias.forEach(function (a) { partes.push("Advertencia: " + esc(a)); });
+        setHtml("explainText", partes.join(" "));
+      }
+
+      function renderBitacora(e) {
+        const s = e.sensibilidad;
+        const lineas = [
+          "[ficha] Escenario " + e.id + " cargado desde la ficha de evaluación",
+          "[AHP] CR máximo " + e.ahp.cr_max.toFixed(3) + (e.ahp.cr_max < 0.1 ? " (consistente, umbral 0.10)" : " (revisar consistencia)"),
+          "[TOPSIS] Top 1: " + e.ranking[0].nombre + " con cercanía " + e.ranking[0].cercania.toFixed(3),
+          "[sensibilidad] Monte Carlo: top 1 estable en " + pct(s.estabilidad),
+          "[sensibilidad] OAT: " + s.cambios_top1_oat + " cambios de top 1 en " + s.escenarios_oat + " variaciones de peso",
+          "[normalizaciones] Concordancia entre métodos (Spearman): " + e.spearman_normalizaciones.toFixed(2)
+        ];
+        setHtml("timelineList", lineas.map(function (l) { return '<div class="t-item">' + esc(l) + '</div>'; }).join(""));
+      }
+
+      function renderEvidencia() {
+        setHtml("evidenceList", '<article class="ev"><p>Evidencia RAG no incluida en esta exportación. Se genera al consultar al agente con el escenario cargado.</p></article>');
+      }
+
+      function seleccionarPorTexto(el, texto) {
+        if (!el) return;
+        const opcion = Array.prototype.find.call(el.options, function (o) { return o.textContent === texto; });
+        if (opcion) el.value = opcion.value;
+      }
+
+      function llenarOpciones(id, etiquetas) {
+        const el = $(id);
+        if (el) el.innerHTML = etiquetas.map(function (t) { return '<option value="' + codigo(t) + '">' + esc(t) + '</option>'; }).join("");
+      }
+
+      function mostrarEscenario(e) {
+        renderCaso(e);
+        renderKpis(e);
+        renderPesos(e.criterios);
+        renderRanking(e);
+        renderExplicacion(e);
+        renderBitacora(e);
+        renderEvidencia();
+      }
+
+      function aplicar(indice) {
+        const e = escenarios[indice];
+        if (!e) return;
+        indiceActual = indice;
+        fichaActual = null;
+        mostrarEscenario(e);
+        const sel = $("scenarioSelect");
+        if (sel) sel.value = String(indice);
+        nuevaConversacion();
+      }
+
+      async function cargarDatos() {
+        try {
+          const r = await fetch(API + "/mockup/escenarios");
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          escenarios = (await r.json()).escenarios;
+          apiDisponible = true;
+          setText("estadoFuente", "Datos: API en vivo (" + API + ")");
+        } catch (err) {
+          escenarios = escenariosOffline;
+          apiDisponible = false;
+          setText("estadoFuente", "Modo sin conexión (datos_motor.js). Inicie la API para generar perfiles y consultar al agente.");
+        }
+        ["generarPerfilBtn", "chatEnviarBtn"].forEach(function (id) { $(id).disabled = !apiDisponible; });
+      }
+
+      async function obtenerFicha() {
+        if (fichaActual) return fichaActual;
+        const r = await fetch(API + "/escenarios/" + escenarios[indiceActual].ficha_id);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        fichaActual = await r.json();
+        return fichaActual;
+      }
+
+      async function generarPerfil() {
+        const base = escenarios[indiceActual];
+        if (!apiDisponible || !base || !base.ficha_id) return;
+        setText("estadoFuente", "Generando perfil…");
+        // La API exige al menos 1 dominio de datos.
+        const dominios = Math.max(1, parseInt($("dominiosInput").value, 10) || 1);
+        $("dominiosInput").value = dominios;
+        try {
+          // Todos los campos del motor salen del formulario. De la ficha base solo se toman identificadores y procedencia.
+          const base = await obtenerFicha();
+          const ficha = {
+            id: base.id,
+            nombre: base.nombre,
+            origen: base.origen,
+            sector: $("sectorInput").value,
+            descripcion: $("descripcionInput").value,
+            latencia_requerida: codigo($("latenciaInput").value),
+            volumen_datos: codigo($("volumenInput").value),
+            variedad_datos: $("variedadInput").value,
+            autonomia_dominios: $("autonomiaInput").value,
+            madurez_equipo: $("madurezInput").value,
+            restriccion_presupuesto: $("presupuestoInput").value,
+            num_dominios: dominios,
+            tipo_carga_ia: $("tipoCargaInput").value,
+            crecimiento_esperado: $("crecimientoInput").value,
+            disponibilidad_requerida: $("disponibilidadInput").value,
+            sensibilidad_datos: $("sensibilidadInput").value,
+            linaje_explicabilidad: $("linajeInput").value,
+            num_fuentes: $("fuentesInput").value,
+            entorno_despliegue: $("despliegueInput").value,
+            necesidad_autoservicio: $("autoservicioInput").value,
+            plataforma_actual: $("plataformaInput").value,
+            tolerancia_migracion: $("toleranciaInput").value
+          };
+          const r = await fetch(API + "/mockup/evaluar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(ficha)
+          });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const nuevo = await r.json();
+          await nuevaConversacion();
+          fichaActual = ficha;
+          mostrarEscenario(nuevo);
+          setText("estadoFuente", "Perfil generado con el motor (API)");
+        } catch (err) {
+          setText("estadoFuente", "No se pudo generar el perfil: " + err.message);
+        }
+      }
+
+      // Convierte el markdown básico de la respuesta (títulos, negritas, listas y tablas) en HTML seguro.
+      function markdownAHtml(texto) {
+        const lineas = esc(texto).split("\n");
+        let html = "";
+        let i = 0;
+        const inline = function (s) { return s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); };
+        while (i < lineas.length) {
+          const l = lineas[i].trim();
+          if (l.startsWith("|")) {
+            const filas = [];
+            while (i < lineas.length && lineas[i].trim().startsWith("|")) { filas.push(lineas[i].trim()); i++; }
+            const celdas = function (f) { return f.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }); };
+            const filasVisibles = filas.filter(function (f) { return !/^\|?\s*:?-{2,}/.test(f); });
+            html += "<table style='font-size:12px; border-collapse:collapse; margin:6px 0;'>";
+            filasVisibles.forEach(function (f, idx) {
+              const tag = idx === 0 ? "th" : "td";
+              html += "<tr>" + celdas(f).map(function (c) {
+                return "<" + tag + " style='border:1px solid #d9d2c3; padding:3px 6px; text-align:left;'>" + inline(c) + "</" + tag + ">";
+              }).join("") + "</tr>";
+            });
+            html += "</table>";
+            continue;
+          }
+          const titulo = l.match(/^#{1,6}\s+(.*)$/);
+          if (titulo) { html += "<div style='font-weight:700; margin-top:8px;'>" + inline(titulo[1]) + "</div>"; }
+          else if (/^[-*]\s+/.test(l)) { html += "<div style='margin-left:12px;'>• " + inline(l.replace(/^[-*]\s+/, "")) + "</div>"; }
+          else if (l === "---") { html += "<hr style='border:none; border-top:1px solid #d9d2c3; margin:6px 0;'>"; }
+          else if (l === "") { html += "<div style='height:6px;'></div>"; }
+          else { html += "<div>" + inline(l) + "</div>"; }
+          i++;
+        }
+        return html;
+      }
+
+      function agregarMensaje(rol, texto, fuentes) {
+        const log = $("chatLog");
+        const div = document.createElement("div");
+        div.className = "explain";
+        div.style.marginBottom = "8px";
+        if (rol === "agente" && texto.indexOf("[conocimiento general") !== -1) div.classList.add("verificar");
+        const autor = rol === "usuario" ? "Usted" : rol === "agente" ? "ArquiDatos" : "Sistema";
+        const cuerpo = rol === "agente" ? markdownAHtml(texto) : esc(texto);
+        div.innerHTML = "<strong>" + autor + ":</strong> " + cuerpo;
+        if (fuentes && fuentes.length) {
+          const citas = fuentes.map(function (f) { return esc(f.cita) + " (págs. " + esc(f.paginas) + ")"; });
+          div.innerHTML += '<div class="sub" style="margin-top: 6px;">Fuentes: ' + citas.join("; ") + "</div>";
+        }
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+        actualizarSugerencias();
+      }
+
+      function actualizarSugerencias() {
+        const sugerencias = $("chatSugerencias");
+        const log = $("chatLog");
+        if (sugerencias && log) sugerencias.style.display = log.children.length ? "none" : "flex";
+      }
+
+      function mostrarSugerencias() {
+        const contenedor = $("chatSugerencias");
+        if (!contenedor) return;
+        const preguntas = [
+          "¿Por qué queda primero esta arquitectura?",
+          "¿Qué riesgos tiene la recomendación?",
+          "¿Qué cambia si la latencia requerida es menor a un segundo?",
+          "¿Cómo se calcularon los pesos AHP?"
+        ];
+        contenedor.innerHTML = "";
+        preguntas.forEach(function (p) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip chip-btn";
+          b.textContent = p;
+          b.addEventListener("click", function () {
+            $("chatInput").value = p;
+            preguntar();
+          });
+          contenedor.appendChild(b);
+        });
+        actualizarSugerencias();
+      }
+
+      async function nuevaConversacion() {
+        if (idSesion && apiDisponible) {
+          try { await fetch(API + "/chat/" + idSesion, { method: "DELETE" }); } catch (err) { /* la sesión ya no existe en el servidor */ }
+        }
+        idSesion = null;
+        const log = $("chatLog");
+        if (log) log.innerHTML = "";
+        actualizarSugerencias();
+      }
+
+      async function preguntar() {
+        const input = $("chatInput");
+        const texto = input.value.trim();
+        if (!texto) return;
+        if (!apiDisponible) { agregarMensaje("sistema", "La API no está activa."); return; }
+        input.value = "";
+        agregarMensaje("usuario", texto);
+        const log = $("chatLog");
+        const boton = $("chatEnviarBtn");
+        const indicador = document.createElement("div");
+        indicador.className = "sub";
+        indicador.style.marginBottom = "8px";
+        indicador.textContent = "Pensando… (puede tardar hasta un minuto)";
+        log.appendChild(indicador);
+        log.scrollTop = log.scrollHeight;
+        if (boton) boton.disabled = true;
+        try {
+          const ficha = await obtenerFicha();
+          const r = await fetch(API + "/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ficha: ficha, pregunta: texto, id_sesion: idSesion })
+          });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const datos = await r.json();
+          idSesion = datos.id_sesion;
+          indicador.remove();
+          agregarMensaje("agente", datos.respuesta, datos.fuentes);
+        } catch (err) {
+          indicador.remove();
+          agregarMensaje("sistema", "No se pudo obtener la respuesta (" + err.message + "). Intente de nuevo en unos segundos.");
+        } finally {
+          if (boton) boton.disabled = false;
+        }
+      }
+
+      async function iniciar() {
+        await cargarDatos();
+        const sel = $("scenarioSelect");
+      if (!escenarios.length) {
+        setHtml("explainText", "No se encontraron datos del motor. Ejecute exportar_datos_mockup.py para generar datos_motor.js.");
+      } else {
+        const valoresUnicos = function (campo) {
+          return escenarios.map(function (e) { return e.caso[campo]; })
+            .filter(function (v, i, arr) { return arr.indexOf(v) === i; });
+        };
+        const llenarMenu = function (id, valores) {
+          const el = $(id);
+          if (el) el.innerHTML = valores.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join("");
+        };
+        llenarMenu("sectorInput", valoresUnicos("sector"));
+        llenarOpciones("latenciaInput", LATENCIAS);
+        llenarOpciones("volumenInput", VOLUMENES);
+        llenarOpciones("variedadInput", VARIEDADES);
+        llenarOpciones("autonomiaInput", AUTONOMIAS);
+        llenarOpciones("madurezInput", NIVELES_EQUIPO);
+        llenarOpciones("presupuestoInput", NIVELES_EQUIPO);
+        Object.keys(OPCIONES).forEach(function (id) { llenarOpciones(id, OPCIONES[id]); });
+        if (sel) {
+          sel.innerHTML = escenarios.map(function (e, i) {
+            return '<option value="' + i + '">' + esc(etiqueta(e)) + '</option>';
+          }).join("");
+          sel.addEventListener("change", function () { aplicar(Number(sel.value)); });
+        }
+        const cargar = $("applyScenarioBtn");
+        if (cargar && sel) cargar.addEventListener("click", function () { aplicar(Number(sel.value)); });
+
+        const otro = $("simulateBtn");
+        if (otro) otro.addEventListener("click", function () {
+          if (escenarios.length < 2) return;
+          let n;
+          do { n = Math.floor(Math.random() * escenarios.length); } while (sel && String(n) === sel.value);
+          aplicar(n);
+        });
+
+        aplicar(0);
+      }
+
+      $("generarPerfilBtn").addEventListener("click", generarPerfil);
+      $("chatEnviarBtn").addEventListener("click", preguntar);
+      $("chatNuevaBtn").addEventListener("click", nuevaConversacion);
+      $("exportarPdfBtn").addEventListener("click", function () { window.print(); });
+      $("anexoBtn").addEventListener("click", function () {
+        const anexo = $("anexoMetodologico");
+        const abierto = anexo.classList.toggle("abierto");
+        this.setAttribute("aria-expanded", String(abierto));
+      });
+      mostrarSugerencias();
+      }
+
+      iniciar();
+    })();
+  </script>
+</body>
+</html>
