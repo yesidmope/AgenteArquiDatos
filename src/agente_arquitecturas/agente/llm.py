@@ -18,7 +18,8 @@ def crear_llm(temperature: float | None = None):
         if not os.getenv("GROQ_API_KEY"):
             raise RuntimeError("Falta GROQ_API_KEY en el entorno o en .env (ver .env.example).")
         return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=temperature,
-                        max_tokens=int(os.getenv("MAX_TOKENS", "4096")))
+                        max_tokens=int(os.getenv("MAX_TOKENS", "4096")),
+                        timeout=float(os.getenv("GROQ_TIMEOUT", "30")))
     if proveedor == "ollama":
         from langchain_ollama import ChatOllama
 
