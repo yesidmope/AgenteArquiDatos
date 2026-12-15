@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 from .core.servicio import servicio
 from .models.schemas import HealthResponse
@@ -32,3 +33,32 @@ app.include_router(mockup.router)
 @app.get("/health", response_model=HealthResponse, tags=["sistema"])
 def health():
     return HealthResponse(status="ok", estado="ok", indice_rag=servicio.indice_disponible())
+
+
+PAGINA_ESTADO = """<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ArquiDatos API</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; color: #10233F; }
+h1 { margin-bottom: .25rem; }
+.ok { color: #15803d; font-weight: 600; }
+ul { line-height: 1.8; }
+</style>
+</head>
+<body>
+<h1>ArquiDatos API</h1>
+<p>Servicio en línea: <span class="ok">activo</span></p>
+<ul>
+<li><a href="/docs">Documentación interactiva (Swagger)</a></li>
+<li><a href="/health">Estado del servicio (JSON)</a></li>
+</ul>
+</body>
+</html>
+"""
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def inicio():
+    return PAGINA_ESTADO
