@@ -853,6 +853,10 @@
           <p>AHP (Proceso Analítico Jerárquico) obtiene los pesos de los criterios comparando cada par de criterios por importancia. Si las comparaciones son inconsistentes (índice de consistencia CR mayor a 0,10), el resultado se revisa antes de usarlo.</p>
           <p>TOPSIS ordena las alternativas por su cercanía relativa a la solución ideal: la que más se acerca al mejor valor en cada criterio y más se aleja del peor. Con los mismos datos y los mismos pesos, el ranking siempre es el mismo.</p>
           <p>El agente de lenguaje (LLM) no calcula el ranking. Solo redacta la explicación a partir de los resultados del motor y de los documentos recuperados (RAG). Cuando una respuesta usa conocimiento general fuera de esos documentos, se marca como "verificar".</p>
+                    <figure class="arq-ref" style="max-width: 100%; margin-top: 12px;">
+                      <img src="imagenes/arquitectura_railway.png" alt="Arquitectura de despliegue de prueba en Railway: servicio web FastAPI con /prototipo, motor AHP-TOPSIS, índice RAG, Ollama (BGE-M3) y Groq como LLM externo" loading="lazy">
+                      <figcaption class="cap">Figura D.1. Alternativa B: despliegue de prueba en Railway. Elaboración propia.</figcaption>
+                    </figure>
         </div>
       </div>
     </section>
