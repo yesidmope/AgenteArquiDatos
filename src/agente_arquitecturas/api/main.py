@@ -31,4 +31,4 @@ app.include_router(mockup.router)
 
 @app.get("/health", response_model=HealthResponse, tags=["sistema"])
 def health():
-    return HealthResponse(estado="ok", indice_rag=servicio.indice_disponible())
+    return HealthResponse(status="ok", estado="ok", indice_rag=servicio.indice_disponible())

@@ -29,5 +29,6 @@ class ChatResponse(BaseModel):
 
 
 class HealthResponse(BaseModel):
+    status: str
     estado: str
     indice_rag: bool

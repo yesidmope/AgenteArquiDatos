@@ -3,7 +3,11 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+env/
 .env
+.railway/
+*.log
+.DS_Store
 *.egg-info/
 evaluacion/resultados/*
 !evaluacion/resultados/.gitkeep
