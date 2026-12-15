@@ -7,9 +7,12 @@ Documentación interactiva: http://localhost:8000/docs
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from .core.servicio import servicio
 from .models.schemas import HealthResponse
@@ -28,6 +31,10 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 app.include_router(evaluacion.router)
 app.include_router(chat.router)
 app.include_router(mockup.router)
+
+# Carpeta prototipo/ en la raíz del repositorio (src/agente_arquitecturas/api/main.py -> raíz).
+PROTOTIPO_DIR = Path(__file__).resolve().parents[3] / "prototipo"
+app.mount("/prototipo", StaticFiles(directory=PROTOTIPO_DIR, html=False), name="prototipo")
 
 
 @app.get("/health", response_model=HealthResponse, tags=["sistema"])
@@ -62,3 +69,8 @@ ul { line-height: 1.8; }
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def inicio():
     return PAGINA_ESTADO
+
+
+@app.get("/prototipo", include_in_schema=False)
+def prototipo():
+    return RedirectResponse("/prototipo/mockup_solucion_madsi.html")

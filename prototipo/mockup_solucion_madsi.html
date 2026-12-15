@@ -885,8 +885,8 @@
   <script src="datos_motor.js"></script>
   <script>
     (function () {
-      // Por defecto, el API local; para probar el despliegue: mockup_solucion_madsi.html?api=https://agentearquidatos-production.up.railway.app
-      const API = new URLSearchParams(location.search).get("api") || "http://localhost:8000";
+      // Publicado desde la API usa su mismo origen; abierto desde el disco usa localhost. ?api=<url> lo sobrescribe.
+      const API = new URLSearchParams(location.search).get("api") || (location.protocol === "file:" ? "http://localhost:8000" : location.origin);
       const escenariosOffline = (window.DATOS_MOTOR && window.DATOS_MOTOR.escenarios) || [];
       let escenarios = escenariosOffline;
       let apiDisponible = false;
